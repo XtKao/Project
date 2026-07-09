@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Han Thao Band | Official Portal</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           DESIGN SYSTEM: PURPLE STREAM 
+           ========================================= */
+        :root {
+            --primary: #9146FF;
+            --primary-hover: #A970FF;
+            --secondary: #BF94FF;
+            --neutral: #ADADB8;
+            --background: #0E0E10;
+            --surface: #18181B;
+            --surface-hover: #1F1F23;
+            --text-primary: #EFEFF1;
+            --text-secondary: #ADADB8;
+            --border: #2F2F35;
+            --success: #00C853;
+            --warning: #FFCA28;
+            --error: #EB0400;
+            
+            --font-display: 'Inter', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
+        }
+
+        /* Reset & Base Setup */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 13px;
+            line-height: 1.5;
+            overflow: hidden; /* Prevent body scroll, use inner scroll */
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--background);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neutral);
+        }
+
+        /* =========================================
+           LAYOUT COMPONENTS
+           ========================================= */
+        
+        /* Sidebar (Left) */
+        .sidebar {
+            width: 240px;
+            background-color: var(--surface-hover);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border);
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            height: 50px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.5px;
+            border-bottom: 1px solid var(--border);
+        }
+        .sidebar-header span { color: var(--primary); }
+
+        .sidebar-nav {
+            padding: 16px 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        
+        .nav-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 0 16px;
+            margin-bottom: 8px;
+            letter-spacing: 0.04em;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.1s ease;
+            cursor: pointer;
+        }
+        .nav-item i { width: 24px; font-size: 16px; color: var(--text-secondary); }
+        .nav-item:hover { background-color: var(--border); }
+        .nav-item.active { border-left: 3px solid var(--primary); background-color: rgba(145, 70, 255, 0.1); }
+        .nav-item.active i { color: var(--primary); }
+
+        /* Main Content Area */
+        .main-wrapper {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        /* Top Navbar */
+        .topbar {
+            height: 50px;
+            background-color: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            flex-shrink: 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            width: 360px;
+        }
+        .search-bar:focus-within {
+            border: 2px solid var(--primary);
+        }
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            padding: 8px 10px;
+            width: 100%;
+            outline: none;
+            font-family: var(--font-body);
+            font-size: 13px;
+        }
+        .search-bar button {
+            background: var(--surface-hover);
+            border: none;
+            color: var(--text-secondary);
+            padding: 0 12px;
+            height: 34px;
+            cursor: pointer;
+        }
+
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 9999px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Scrollable Content */
+        .content-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+        }
+
+        .content-section {
+            max-width: 1400px;
+            margin: 0 auto 40px auto;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* =========================================
+           COMPONENTS (Buttons, Cards, Chips)
+           ========================================= */
+        .btn-primary {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.1s;
+        }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+
+        .btn-secondary {
+            background-color: var(--surface-hover);
+            color: var(--text-primary);
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-secondary:hover { background-color: var(--border); }
+
+        /* Video/Preview Card */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px 16px;
+        }
+        
+        .stream-card {
+            background-color: var(--surface);
+            border-radius: 0 0 6px 6px;
+            cursor: pointer;
+            position: relative;
+        }
+        .stream-card:hover .thumbnail-wrapper {
+            box-shadow: 0 0 0 2px var(--primary);
+            transform: translate(2px, -2px);
+        }
+        
+        .thumbnail-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            background-color: var(--border);
+            transition: all 0.1s ease;
+        }
+        .thumbnail-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .badge-live {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background-color: var(--error);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+        .badge-duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            font-size: 11px;
+            font-family: var(--font-code);
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+
+        .card-info {
+            padding: 10px 0;
+            display: flex;
+            gap: 10px;
+        }
+        .card-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 9999px;
+            background-color: var(--border);
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .card-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .card-text { min-width: 0; }
+        .card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 2px;
+        }
+        .card-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        .chip {
+            display: inline-block;
+            background-color: var(--border);
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            margin-top: 4px;
+        }
+
+        /* =========================================
+           SHEET MUSIC ACCORDIONS (The Musician Portal)
+           ========================================= */
+        .accordion {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        
+        .accordion-header {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            background-color: var(--surface);
+            transition: background-color 0.1s;
+        }
+        .accordion-header:hover {
+            background-color: var(--surface-hover);
+        }
+        .accordion-header.active {
+            border-bottom: 1px solid var(--border);
+        }
+        .accordion-title {
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .accordion-title i { color: var(--primary); font-size: 18px; width: 24px; text-align: center; }
+        .accordion-icon {
+            transition: transform 0.2s ease;
+            color: var(--text-secondary);
+        }
+        .accordion-header.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            display: none;
+            background-color: var(--background);
+            padding: 0;
+        }
+        .accordion-content.active {
+            display: block;
+        }
+
+        /* Data Table for Sheet Music */
+        .data-list {
+            list-style: none;
+        }
+        .data-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            align-items: center;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+        .data-row:last-child { border-bottom: none; }
+        .data-row:hover { background-color: rgba(145, 70, 255, 0.05); }
+        
+        .data-title { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .data-tag { 
+            font-family: var(--font-code); 
+            font-size: 11px; 
+            color: var(--secondary); 
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 2px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-family: var(--font-code);
+        }
+        .status-live { background-color: rgba(0, 200, 83, 0.15); color: var(--success); }
+        .status-update { background-color: rgba(255, 202, 40, 0.15); color: var(--warning); }
+        
+        /* =========================================
+           SKELETON LOADING UI 
+           ========================================= */
+        .skeleton {
+            background: linear-gradient(90deg, var(--surface) 25%, var(--border) 50%, var(--surface) 75%);
+            background-size: 200% 100%;
+            animation: pulse 1.5s ease-in-out infinite;
+            border-radius: 4px;
+        }
+        
+        @keyframes pulse {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Loader Overlay Control */
+        #actual-content {
+            opacity: 0;
+            display: none;
+            transition: opacity 0.3s ease;
+        }
+        #skeleton-ui {
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-music" style="margin-right: 10px; color: var(--primary);"></i>
+            HT <span>BAND</span>
+        </div>
+        <div class="sidebar-nav">
+            <div class="nav-label">Navigation</div>
+            <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#showcase" class="nav-item"><i class="fa-solid fa-video"></i> Showcase</a>
+            <a href="#sheetmusic" class="nav-item"><i class="fa-solid fa-file-pdf"></i> Sheet Music</a>
+            
+            <div class="nav-label" style="margin-top: 24px;">Featured Sections</div>
+            <div class="nav-item">
+                <div class="avatar" style="width: 24px; height: 24px; font-size: 10px; margin-right: 10px;">WW</div>
+                <div style="flex-grow: 1;">Woodwind</div>
+                <div class="status-badge status-live" style="background: transparent;">Live</div>
+            </div>
+            <div class="nav-item">
+                <div class="avatar" style="width: 24px; height: 24px; font-size: 10px; margin-right: 10px; background: var(--warning); color: black;">BR</div>
+                <div style="flex-grow: 1;">Brass</div>
+                <div class="status-badge status-live" style="background: transparent;">Live</div>
+            </div>
+            <div class="nav-item">
+                <div class="avatar" style="width: 24px; height: 24px; font-size: 10px; margin-right: 10px; background: var(--error);">PR</div>
+                <div style="flex-grow: 1;">Percussion</div>
+                <div class="status-badge status-update" style="background: transparent;">New</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrapper">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div style="width: 24px;"></div> <!-- Spacer -->
+            <div class="search-bar">
+                <input type="text" placeholder="Search sheet music, videos, or members...">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <div class="user-controls">
+                <i class="fa-regular fa-bell" style="font-size: 18px; cursor: pointer; color: var(--text-primary);"></i>
+                <button class="btn-primary" style="margin-left: 8px;">Login</button>
+            </div>
+        </header>
+
+        <!-- SCROLLABLE AREA -->
+        <div class="content-container">
+
+            <!-- =========================================
+                 SKELETON UI (Visible on load)
+                 ========================================= -->
+            <div id="skeleton-ui">
+                <div class="content-section">
+                    <!-- Hero Skeleton -->
+                    <div class="skeleton" style="width: 100%; height: 400px; margin-bottom: 40px;"></div>
+                    
+                    <!-- Section Title Skeleton -->
+                    <div class="skeleton" style="width: 200px; height: 28px; margin-bottom: 20px;"></div>
+                    
+                    <!-- Grid Skeleton -->
+                    <div class="card-grid">
+                        <div>
+                            <div class="skeleton" style="width: 100%; aspect-ratio: 16/9; margin-bottom: 10px;"></div>
+                            <div style="display: flex; gap: 10px;">
+                                <div class="skeleton" style="width: 40px; height: 40px; border-radius: 50%;"></div>
+                                <div style="flex-grow: 1;">
+                                    <div class="skeleton" style="width: 80%; height: 16px; margin-bottom: 6px;"></div>
+                                    <div class="skeleton" style="width: 50%; height: 14px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="skeleton" style="width: 100%; aspect-ratio: 16/9; margin-bottom: 10px;"></div>
+                            <div style="display: flex; gap: 10px;">
+                                <div class="skeleton" style="width: 40px; height: 40px; border-radius: 50%;"></div>
+                                <div style="flex-grow: 1;">
+                                    <div class="skeleton" style="width: 80%; height: 16px; margin-bottom: 6px;"></div>
+                                    <div class="skeleton" style="width: 50%; height: 14px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="skeleton" style="width: 100%; aspect-ratio: 16/9; margin-bottom: 10px;"></div>
+                            <div style="display: flex; gap: 10px;">
+                                <div class="skeleton" style="width: 40px; height: 40px; border-radius: 50%;"></div>
+                                <div style="flex-grow: 1;">
+                                    <div class="skeleton" style="width: 80%; height: 16px; margin-bottom: 6px;"></div>
+                                    <div class="skeleton" style="width: 50%; height: 14px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =========================================
+                 ACTUAL CONTENT (Fades in via JS)
+                 ========================================= -->
+            <div id="actual-content">
+                
+                <!-- HERO SECTION -->
+                <section class="content-section">
+                    <div style="display: flex; gap: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden;">
+                        <div class="thumbnail-wrapper" style="flex: 2.5; aspect-ratio: auto; height: 380px;">
+                            <div class="badge-live">LIVE</div>
+                            <img src="https://media.yourobserver.com/img/photos/2022/05/27/362717_standard_r850x580.jpeg" alt="Band Performance Live">
+                            <div style="position: absolute; bottom: 16px; left: 16px; background: rgba(0,0,0,0.8); padding: 8px 12px; border-radius: 4px;">
+                                <div style="color: var(--error); font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px;">
+                                    <div style="width: 8px; height: 8px; background: var(--error); border-radius: 50%; animation: pulse 1s infinite;"></div>
+                                    NOW STREAMING
+                                </div>
+                            </div>
+                        </div>
+                        <div style="flex: 1; padding: 24px; display: flex; flex-direction: column;">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                                <div class="card-avatar" style="width: 50px; height: 50px;">
+                                    <img src="https://ui-avatars.com/api/?name=HT&background=9146FF&color=fff" alt="Avatar">
+                                </div>
+                                <div>
+                                    <h2 style="font-size: 18px; font-weight: 700; line-height: 1.2;">HT Band Official</h2>
+                                    <div style="color: var(--primary); font-weight: 600;">National Competition 2024</div>
+                                </div>
+                            </div>
+                            <p style="color: var(--text-secondary); margin-bottom: 20px; flex-grow: 1;">
+                                Watch our live performance at the National Marching Band Competition. Support our Woodwind, Brass, and Percussion sections as they take the stage!
+                            </p>
+                            <div style="display: flex; gap: 10px;">
+                                <button class="btn-primary" style="flex: 1; justify-content: center;"><i class="fa-regular fa-heart"></i> Follow</button>
+                                <button class="btn-secondary"><i class="fa-solid fa-share"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SHOWCASE (VODS & CLIPS) -->
+                <section id="showcase" class="content-section">
+                    <h2 class="section-title">Recent Performances <i class="fa-solid fa-chevron-right" style="font-size: 16px; color: var(--primary);"></i></h2>
+                    <div class="card-grid">
+                        <!-- Card 1 -->
+                        <div class="stream-card">
+                            <div class="thumbnail-wrapper">
+                                <span class="badge-duration">12:45</span>
+                                <img src="https://www.sherandoband.org/wp-content/uploads/SP8_2254-1-e1727030495394.jpg" alt="Thumbnail">
+                            </div>
+                            <div class="card-info">
+                                <div class="card-avatar"><img src="https://ui-avatars.com/api/?name=WW&background=18181B&color=ADADB8" alt="Avatar"></div>
+                                <div class="card-text">
+                                    <div class="card-title">Woodwind Section Rehearsal - Thai Folk Suite</div>
+                                    <div class="card-subtitle">HT Band Official</div>
+                                    <div class="chip">Rehearsal</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="stream-card">
+                            <div class="thumbnail-wrapper">
+                                <span class="badge-duration">08:20</span>
+                                <img src="https://media.yourobserver.com/img/photos/2022/05/27/362717_standard_r850x580.jpeg" alt="Thumbnail">
+                            </div>
+                            <div class="card-info">
+                                <div class="card-avatar"><img src="https://ui-avatars.com/api/?name=BR&background=18181B&color=ADADB8" alt="Avatar"></div>
+                                <div class="card-text">
+                                    <div class="card-title">Brass Warmup Routine (High Density)</div>
+                                    <div class="card-subtitle">HT Band Official</div>
+                                    <div class="chip">Tutorial</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="stream-card">
+                            <div class="thumbnail-wrapper">
+                                <span class="badge-duration">03:15</span>
+                                <div style="width: 100%; height: 100%; background: var(--surface-hover); display: flex; align-items: center; justify-content: center;">
+                                     <i class="fa-solid fa-drum" style="font-size: 40px; color: var(--neutral);"></i>
+                                </div>
+                            </div>
+                            <div class="card-info">
+                                <div class="card-avatar"><img src="https://ui-avatars.com/api/?name=PR&background=18181B&color=ADADB8" alt="Avatar"></div>
+                                <div class="card-text">
+                                    <div class="card-title">Drumline Battle Highlight - Regional</div>
+                                    <div class="card-subtitle">HT Band Official</div>
+                                    <div class="chip">Highlight</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SHEET MUSIC PORTAL (Accordions) -->
+                <section id="sheetmusic" class="content-section">
+                    <h2 class="section-title" style="display: flex; justify-content: space-between; align-items: center;">
+                        Musician Portal: Sheet Music
+                        <span style="font-size: 13px; font-weight: 400; color: var(--text-secondary); font-family: var(--font-code);">v2.4.1 SECURE_ACCESS</span>
+                    </h2>
+
+                    <!-- Woodwind Section -->
+                    <div class="accordion">
+                        <div class="accordion-header active" onclick="toggleAccordion(this)">
+                            <div class="accordion-title">
+                                <i class="fa-solid fa-leaf"></i>
+                                Woodwind Section
+                            </div>
+                            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content active">
+                            <ul class="data-list">
+                                <li class="data-row">
+                                    <div class="data-title">Flute - The Stars and Stripes Forever</div>
+                                    <div class="data-tag">MARCHING_v1</div>
+                                    <div><span class="status-badge status-live">Live</span></div>
+                                    <button class="btn-secondary" style="height: 24px; font-size: 11px;">View PDF</button>
+                                </li>
+                                <li class="data-row">
+                                    <div class="data-title">Clarinet - Thai Folk Suite No.1</div>
+                                    <div class="data-tag">CONCERT_v2</div>
+                                    <div><span class="status-badge status-update">Updated</span></div>
+                                    <button class="btn-secondary" style="height: 24px; font-size: 11px;">View PDF</button>
+                                </li>
+                                <li class="data-row">
+                                    <div class="data-title">Alto Sax - Pop Hit Medley 2024</div>
+                                    <div class="data-tag">STRING_BAND</div>
+                                    <div><span class="status-badge" style="background: var(--border); color: var(--text-secondary);">Draft</span></div>
+                                    <button class="btn-secondary" style="height: 24px; font-size: 11px; opacity: 0.5; cursor: not-allowed;">Locked</button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Brass Section -->
+                    <div class="accordion">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <div class="accordion-title">
+                                <i class="fa-solid fa-trumpet"></i>
+                                Brass Section
+                            </div>
+                            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <ul class="data-list">
+                                <li class="data-row">
+                                    <div class="data-title">Trumpet 1 - School Anthem</div>
+                                    <div class="data-tag">CEREMONY_v1</div>
+                                    <div><span class="status-badge status-live">Live</span></div>
+                                    <button class="btn-secondary" style="height: 24px; font-size: 11px;">View PDF</button>
+                                </li>
+                                <li class="data-row">
+                                    <div class="data-title">Trombone - Jazz Warmup Routine</div>
+                                    <div class="data-tag">PRACTICE</div>
+                                    <div><span class="status-badge status-live">Live</span></div>
+                                    <button class="btn-secondary" style="height: 24px; font-size: 11px;">View PDF</button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Percussion Section -->
+                    <div class="accordion">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <div class="accordion-title">
+                                <i class="fa-solid fa-drum"></i>
+                                Percussion Section
+                            </div>
+                            <i class="fa-solid fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <ul class="data-list">
+                                <li class="data-row">
+                                    <div class="data-title">Snare Drum - Regional Cadence A</div>
+                                    <div class="data-tag">DRUMLINE</div>
+                                    <div><span class="status-badge status-live">Live</span></div>
+                                    <button class="btn-secondary" style="height: 24px; font-size: 11px;">View PDF</button>
+                                </li>
+                                <li class="data-row">
+                                    <div class="data-title">Mallets - Thai Folk Suite No.1</div>
+                                    <div class="data-tag">CONCERT_v2</div>
+                                    <div><span class="status-badge status-update">Updated</span></div>
+                                    <button class="btn-secondary" style="height: 24px; font-size: 11px;">View PDF</button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <footer style="text-align: center; padding: 40px 0; border-top: 1px solid var(--border); margin-top: 40px; color: var(--text-secondary); font-size: 12px;">
+                    <p>&copy; 2024 Han Thao Rangsi Prachasansan School Band. Designed with Purple Stream System.</p>
+                </footer>
+
+            </div> <!-- /actual-content -->
+
+        </div>
+    </main>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // 1. Skeleton Loading Simulation
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simulate network request loading time (e.g., 2 seconds)
+            setTimeout(() => {
+                const skeletonUI = document.getElementById('skeleton-ui');
+                const actualContent = document.getElementById('actual-content');
+                
+                // Hide skeleton
+                skeletonUI.style.display = 'none';
+                
+                // Show actual content with fade-in
+                actualContent.style.display = 'block';
+                // Trigger reflow to ensure transition works
+                void actualContent.offsetWidth; 
+                actualContent.style.opacity = '1';
+                
+            }, 1800); // 1.8 seconds delay
+        });
+
+        // 2. Accordion Logic for Sheet Music Section
+        function toggleAccordion(headerElement) {
+            const content = headerElement.nextElementSibling;
+            
+            // Toggle active classes
+            headerElement.classList.toggle('active');
+            
+            if (content.style.display === 'block' || content.classList.contains('active')) {
+                content.style.display = 'none';
+                content.classList.remove('active');
+            } else {
+                content.style.display = 'block';
+                content.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
